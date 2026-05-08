@@ -1,0 +1,100 @@
+.hint-field {
+  border-radius: 4px;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  border: 1px solid transparent;
+  overflow: hidden;
+}
+.hint-field.hint-field--info {
+  color: #0c5460;
+}
+.hint-field.hint-field--warning {
+  color: #856404;
+}
+.hint-field.hint-field--danger {
+  color: #721c24;
+}
+.hint-field.hint-field--success {
+  color: #155724;
+}
+.hint-field[open].hint-field--info {
+  background-color: #d1ecf1;
+  border-color: #bee5eb;
+}
+.hint-field[open].hint-field--info .hint-field__body {
+  border-top-color: #bee5eb;
+}
+.hint-field[open].hint-field--warning {
+  background-color: #fff3cd;
+  border-color: #ffeeba;
+}
+.hint-field[open].hint-field--warning .hint-field__body {
+  border-top-color: #ffeeba;
+}
+.hint-field[open].hint-field--danger {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+}
+.hint-field[open].hint-field--danger .hint-field__body {
+  border-top-color: #f5c6cb;
+}
+.hint-field[open].hint-field--success {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+}
+.hint-field[open].hint-field--success .hint-field__body {
+  border-top-color: #c3e6cb;
+}
+
+.hint-field__header {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.hint-field__header::-webkit-details-marker {
+  display: none;
+}
+.hint-field__header::marker {
+  content: "";
+}
+.hint-field__header::before, .hint-field__header::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hint-field__title {
+  flex: 1 1 auto;
+}
+.hint-field__title::before {
+  content: "i";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 0.78em;
+  font-style: italic;
+  font-weight: bold;
+  line-height: 1;
+  margin-right: 0.45em;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.hint-field__body {
+  padding: 0 1rem 1rem 1rem;
+  border-top: 1px solid transparent;
+}
+.hint-field__body > *:first-child {
+  margin-top: 0.5rem;
+}
+.hint-field__body > *:last-child {
+  margin-bottom: 0;
+}

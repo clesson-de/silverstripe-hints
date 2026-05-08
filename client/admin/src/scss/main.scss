@@ -1,0 +1,131 @@
+// =============================================================================
+// HintField — Collapsible alert panel for the Silverstripe CMS admin
+// =============================================================================
+
+@use 'sass:map';
+
+// Colour tokens per alert type
+$hint-types: (
+    'info': (
+        'bg':     #d1ecf1,
+        'border': #bee5eb,
+        'color':  #0c5460,
+    ),
+    'warning': (
+        'bg':     #fff3cd,
+        'border': #ffeeba,
+        'color':  #856404,
+    ),
+    'danger': (
+        'bg':     #f8d7da,
+        'border': #f5c6cb,
+        'color':  #721c24,
+    ),
+    'success': (
+        'bg':     #d4edda,
+        'border': #c3e6cb,
+        'color':  #155724,
+    ),
+);
+
+// Base styles — neutral when collapsed
+.hint-field {
+    border-radius: 4px;
+    margin: 0 0 1rem 0;
+    padding: 0;
+    border: 1px solid transparent;
+    overflow: hidden;
+
+    // Text colour always visible (even when collapsed)
+    @each $type, $values in $hint-types {
+        &.hint-field--#{$type} {
+            color: map.get($values, 'color');
+        }
+    }
+
+    // Background and border only when open
+    &[open] {
+        @each $type, $values in $hint-types {
+            &.hint-field--#{$type} {
+                background-color: map.get($values, 'bg');
+                border-color: map.get($values, 'border');
+
+                .hint-field__body {
+                    border-top-color: map.get($values, 'border');
+                }
+            }
+        }
+    }
+}
+
+// Header / summary element
+.hint-field__header {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+
+    // Remove default browser marker on all browsers
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &::marker {
+        content: '';
+    }
+
+    // Reset any ::before / ::after added by Silverstripe admin or third-party CSS
+    &::before,
+    &::after {
+        content: none !important;
+        display: none !important;
+    }
+}
+
+// Title text grows to fill available space, with a circled "i" icon prefix
+.hint-field__title {
+    flex: 1 1 auto;
+
+    &::before {
+        content: 'i';
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5em;
+        height: 1.5em;
+        border-radius: 50%;
+        border: 1.5px solid currentColor;
+        font-size: 0.78em;
+        font-style: italic;
+        font-weight: bold;
+        line-height: 1;
+        margin-right: 0.45em;
+        vertical-align: middle;
+        flex-shrink: 0;
+    }
+}
+
+// Rotate the browser's default summary marker when open
+.hint-field[open] {
+}
+
+// Collapsible body
+.hint-field__body {
+    padding: 0 1rem 1rem 1rem;
+    border-top: 1px solid transparent;
+
+    > *:first-child {
+        margin-top: 0.5rem;
+    }
+
+    > *:last-child {
+        margin-bottom: 0;
+    }
+}
+
+
+

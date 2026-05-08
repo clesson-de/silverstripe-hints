@@ -1,0 +1,14 @@
+{
+    "name": "silverstripe-hints",
+    "private": true,
+    "scripts": {
+        "build:css": "sass client/admin/src/scss/main.scss client/admin/dist/bundle.css --no-source-map",
+        "build": "npm run build:css",
+        "watch:css": "sass --watch client/admin/src/scss/main.scss client/admin/dist/bundle.css --no-source-map",
+        "watch": "npm run watch:css"
+    },
+    "devDependencies": {
+        "sass": "^1.0.0"
+    }
+}
+
