@@ -1,8 +1,28 @@
 {
     "name": "clesson-de/silverstripe-hints",
-    "description": "A Silverstripe CMS form field that displays a collapsible alert hint in the CMS edit form.",
+    "description": "Collapsible alert hint field for Silverstripe CMS that shows notes and instructions inside the edit form.",
     "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "cms",
+        "formfield",
+        "hint",
+        "alert",
+        "help-text"
+    ],
+    "homepage": "https://github.com/clesson-de/silverstripe-hints",
     "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Kai Feldmaier",
+            "email": "kai.feldmaier@clesson.de",
+            "homepage": "https://clesson.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-hints/issues",
+        "source": "https://github.com/clesson-de/silverstripe-hints"
+    },
     "require": {
         "php": "^8.1",
         "silverstripe/framework": "^6",
@@ -19,4 +39,3 @@
         ]
     }
 }
-
