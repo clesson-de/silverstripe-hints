@@ -1,0 +1,6 @@
+nl:
+  Clesson\Silverstripe\Hints\Constants\HintType:
+    INFO: 'Informatie'
+    WARNING: 'Waarschuwing'
+    DANGER: 'Gevaar'
+    SUCCESS: 'Gelukt'
